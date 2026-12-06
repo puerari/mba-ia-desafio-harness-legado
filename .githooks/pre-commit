@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Hook de pre-commit do Balcão. O ./scripts/up.sh o ativa (git config core.hooksPath .githooks).
+# Roda os gates antes de cada commit e BLOQUEIA o commit se qualquer um falhar:
+#   G1  tipos   (tsc em api/ e em web/)
+#   G2  lint    (ESLint em api/ e em web/: variável/import sem uso, any explícito, ...)
+#   G3 a G13    testes unitários, camadas, ciclos, código morto e regras próprias
+# Os gates olham a árvore de trabalho inteira, não só o que está no stage.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! ./scripts/gates.sh G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 G11 G12 G13; then
+  echo >&2
+  echo "Commit bloqueado pelos gates. Corrija as violações listadas acima (regras em docs/gates.md)." >&2
+  exit 1
+fi
