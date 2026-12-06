@@ -1,0 +1,8 @@
+# Tudo em LF, independente do core.autocrlf de quem clona. Script com CRLF quebra no bash
+# ("$'\r': command not found"); ver docs/incidentes.md, incidente 1.
+* text=auto eol=lf
+*.sh text eol=lf
+.githooks/* text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
