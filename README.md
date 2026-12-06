@@ -155,6 +155,7 @@ As regras vieram primeiro: com os gates escritos, o código legado acendeu dezen
 - O `CLAUDE.md` antigo foi aposentado. Ele citava pastas que não existem (`controllers/`, `tests/`, `store/`), mandava rodar `npm install` antes de tudo, matar processo com `kill -9` pela porta, nunca mudar as portas 4000, 5173 e 5432, usar `any` e o axios e nunca rodar a seed duas vezes. Hoje ele só aponta para o `AGENTS.md`.
 - O `AGENTS.md` (menos de 60 linhas) é um índice: comandos de subir, derrubar, gates e testes, contas da seed, regras de camada com o ID do gate que as protege e uma tabela que aponta para o detalhe. Todo comando e caminho citado existe e foi executado.
 - O detalhe mora em `docs/`, lido sob demanda: [docs/ambiente.md](docs/ambiente.md) (subida e isolamento), [docs/gates.md](docs/gates.md) (cada regra e sua ferramenta), [docs/arquitetura.md](docs/arquitetura.md) (camadas e receitas: rota, serviço, erro, repositório) e [docs/incidentes.md](docs/incidentes.md).
+- O `AGENTS.md` foi validado por um agente em sessão nova, num clone limpo, com uma tarefa real. O que ele errou ou teve de descobrir sozinho virou mudança no harness (`scripts/blackbox.sh`, aviso de que API e worker não recarregam código) e o incidente 3.
 - As regras que antes eram pedidos no texto (não usar `any`, não acessar o banco na rota) agora são gates: a documentação diz qual gate barra cada regra, e o hook impede o commit que a viole.
 
 ## Registro de incidentes
