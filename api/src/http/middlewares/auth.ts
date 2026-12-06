@@ -1,10 +1,11 @@
 import { NextFunction, Request, Response } from 'express'
 import jwt from 'jsonwebtoken'
-
-const secret = process.env.JWT_SECRET || 'dev-secret'
+import { config } from '../../config/env'
+import { Role } from '../../domain/ticket'
+import { AuthedRequest } from '../errors'
 
 export function signToken(user: { id: string; role: string }) {
-  return jwt.sign({ sub: user.id, role: user.role }, secret, { expiresIn: '8h' })
+  return jwt.sign({ sub: user.id, role: user.role }, config.jwtSecret, { expiresIn: '8h' })
 }
 
 export function requireAuth(req: Request, res: Response, next: NextFunction) {
@@ -13,17 +14,17 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
     return res.status(401).json({ error: 'unauthorized', message: 'Token ausente' })
   }
   try {
-    const payload: any = jwt.verify(header.slice(7), secret)
-    ;(req as any).user = { id: payload.sub, role: payload.role }
+    const payload = jwt.verify(header.slice(7), config.jwtSecret) as jwt.JwtPayload
+    ;(req as AuthedRequest).user = { id: payload.sub as string, role: payload.role as Role }
     next()
-  } catch (err) {
+  } catch {
     return res.status(401).json({ error: 'unauthorized', message: 'Token inválido' })
   }
 }
 
 export function requireRole(...roles: string[]) {
   return (req: Request, res: Response, next: NextFunction) => {
-    const user = (req as any).user
+    const user = (req as Partial<AuthedRequest>).user
     if (!user || !roles.includes(user.role)) {
       return res.status(403).json({ error: 'forbidden', message: 'Sem permissão' })
     }
