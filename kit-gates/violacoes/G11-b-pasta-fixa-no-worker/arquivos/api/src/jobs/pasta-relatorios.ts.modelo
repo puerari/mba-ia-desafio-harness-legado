@@ -1,0 +1,5 @@
+import path from 'path'
+
+export function caminhoDoRelatorio(nome: string): string {
+  return path.join('/tmp/balcao/relatorios', nome)
+}

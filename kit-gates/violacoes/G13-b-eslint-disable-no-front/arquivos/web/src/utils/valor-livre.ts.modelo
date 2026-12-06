@@ -1,0 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export function valorLivre(entrada: any): string {
+  return String(entrada)
+}

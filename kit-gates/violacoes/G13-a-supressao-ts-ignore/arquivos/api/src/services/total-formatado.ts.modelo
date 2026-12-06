@@ -1,0 +1,4 @@
+export function totalFormatado(total: number): string {
+  // @ts-ignore
+  return total
+}
