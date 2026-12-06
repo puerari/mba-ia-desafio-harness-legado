@@ -2,7 +2,7 @@
 
 Erros reais dos agentes usados neste trabalho (Claude Code e subagentes dele) e a mudança no harness que impede cada um de se repetir. Cada entrada cita o commit dessa mudança: `git show --stat <hash>` mostra o que mudou.
 
-Regra da casa: quando um agente erra, a correção do código não basta. Pergunte o que no harness (gate, hook, script ou documento) deixou o erro acontecer e mude isso no mesmo commit ou no seguinte.
+Regra da casa: quando um agente erra, a correção do código não basta. Pergunte o que no harness (gate, hook, script ou documento) deixou o erro acontecer, mude isso num commit próprio e, depois, registre a entrada aqui citando o hash desse commit (o hash só existe depois do commit, por isso a entrada vem num commit seguinte).
 
 ## 1. Script com CRLF quebrou o kit-gates no bash
 

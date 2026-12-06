@@ -11,14 +11,15 @@ Porta de entrada dos agentes no Balcão (central de chamados: API Express + Pris
 | Rodar todos os gates (G1 a G13); sai com 1 se algum falhar | `./scripts/gates.sh` |
 | Rodar só algumas regras | `./scripts/gates.sh G4 G6` |
 | Testes unitários da API, sem banco | `cd api && npm test` |
-| Suíte caixa-preta, com a cópia no ar | `cd blackbox && npm ci && API_URL=<API da cópia> npm test` |
+| Suíte caixa-preta contra a API desta cópia (com ela no ar) | `./scripts/blackbox.sh` |
 | Conferir se os gates barram violações plantadas (git status limpo) | `bash kit-gates/verificar.sh . ./scripts/gates.sh` |
 
-- O `up.sh` imprime a API, o front, o banco e a pasta de anexos da cópia e grava tudo em `.balcao/copia.env`; `<API da cópia>` é o `API_URL` de lá. Logs em `.balcao/logs/`.
-- Rodar o `up.sh` de novo é seguro: reinicia API, worker e front sem duplicar a seed.
-- Trabalho paralelo: `git worktree add ../<nome>` e, dentro dela, `./scripts/up.sh`. Cada cópia tem portas, banco, anexos e worker próprios. Não fixe porta nem mate processo por porta: use o `down.sh`.
-- Não rode `npm install` só para instalar: o `up.sh` usa `npm ci`, que respeita os lockfiles. `npm install <pacote>` só para mudar dependência de propósito.
-- O hook `.githooks/pre-commit` (o `up.sh` ativa) roda os gates; o commit só passa com tudo verde. Não use `--no-verify`.
+- O `scripts/up.sh` imprime a API, o front, o banco e a pasta de anexos da cópia e grava tudo em `.balcao/copia.env`. Logs em `.balcao/logs/`.
+- Rodar o `scripts/up.sh` de novo é seguro e não duplica a seed. API e worker não recarregam código: depois de mudar `api/src/`, rode-o de novo (o front recarrega sozinho).
+- Não rode `npm test` direto em `blackbox/`: sem `API_URL` a suíte testa `localhost:4000`, que não é a sua cópia. Use `./scripts/blackbox.sh`.
+- Trabalho paralelo: `git worktree add ../<nome>` (`<nome>` é a pasta da nova cópia) e, dentro dela, `./scripts/up.sh`. Cada cópia tem portas, banco, anexos e worker próprios. Não fixe porta nem mate processo por porta: use o `scripts/down.sh`.
+- Não rode `npm install` só para instalar: o `scripts/up.sh` usa `npm ci`, que respeita os lockfiles. `npm install <pacote>` só para mudar dependência de propósito.
+- O hook `.githooks/pre-commit` (o `scripts/up.sh` ativa) roda os gates; o commit só passa com tudo verde. Não use `--no-verify`.
 
 ## Contas da seed
 

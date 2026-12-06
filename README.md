@@ -28,6 +28,7 @@ Na raiz da cópia (clone ou worktree):
 | Derrubar o que a subida desta cópia iniciou | `./scripts/down.sh` |
 | Derrubar e apagar banco, anexos e estado da cópia | `./scripts/down.sh --purge` |
 | Rodar os gates (G1 a G13) | `./scripts/gates.sh` |
+| Rodar a suíte caixa-preta contra a API desta cópia | `./scripts/blackbox.sh` |
 
 Também existem os atalhos `npm run up`, `npm run down` e `npm run gates`. A subida pode rodar de novo sem derrubar antes: ela reinicia API, worker e front, mantém portas, banco e anexos e não duplica a seed.
 
@@ -61,7 +62,7 @@ Cada cópia sobe com as suas portas, o seu Postgres, a sua pasta de anexos e o s
 ### Testes
 
 - Unitários da API: `cd api && npm test` (sem banco).
-- Caixa-preta, com a cópia no ar: `cd blackbox && npm ci && API_URL=<API da cópia> npm test`.
+- Caixa-preta, com a cópia no ar: `./scripts/blackbox.sh` (usa o `API_URL` da cópia, gravado em `.balcao/copia.env`). Equivale a `cd blackbox && npm ci && API_URL=<API informada pelo up.sh> npm test`.
 - Integração: `cd api && npm run test:integration` (o `up.sh` já cria e migra o `balcao_test` da cópia).
 
 A IA roda em modo fake por padrão (`AI_MODE=fake` no `api/.env`), sem chave. Para usar a OpenAI, coloque `AI_MODE=openai` e preencha `OPENAI_API_KEY`.

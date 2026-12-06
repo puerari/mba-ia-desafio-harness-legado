@@ -57,7 +57,8 @@ Para trabalhar em paralelo: `git worktree add ../<nome>`, `cd ../<nome>` e `./sc
 ## Testes
 
 - Unitários da API (sem banco): `cd api && npm test`. Também rodam no gate G3.
-- Caixa-preta, com a cópia no ar: `cd blackbox && npm ci && API_URL=<API da cópia> npm test`, em que `<API da cópia>` é o `API_URL` de `.balcao/copia.env`.
+- Caixa-preta, com a cópia no ar: `./scripts/blackbox.sh`. O script lê o `API_URL` de `.balcao/copia.env`, confere se a API responde, instala as dependências de `blackbox/` pelo lockfile e roda a suíte (argumentos extras vão para o Vitest). Não rode `npm test` direto em `blackbox/`: sem `API_URL`, a suíte usa `http://localhost:4000`, que não é a API desta cópia (incidente 3 em `docs/incidentes.md`).
+- API e worker sobem com `tsx` sem modo watch: depois de mudar `api/src/`, rode `./scripts/up.sh` de novo para reiniciá-los. O front (Vite) recarrega sozinho.
 - Integração: `cd api && npm run test:integration`. O `up.sh` já criou e migrou o `balcao_test` desta cópia, e a URL dele está em `DATABASE_URL_TEST` no `api/.env`.
 
 ## Problemas comuns
