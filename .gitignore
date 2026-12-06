@@ -1,3 +1,6 @@
 node_modules
 .env
+.env.local
 dist
+# estado de cada cópia (portas, logs, pids, anexos, logs dos gates): gerado por scripts/up.sh e scripts/gates.sh
+.balcao/
